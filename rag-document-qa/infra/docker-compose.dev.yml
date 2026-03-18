@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database for Development
+  postgres:
+    image: postgres:16-alpine
+    container_name: rag-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: rag_document_qa_dev
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # Redis for Development
+  redis:
+    image: redis:7-alpine
+    container_name: rag-redis-dev
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_dev_data:
